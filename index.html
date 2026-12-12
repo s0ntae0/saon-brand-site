@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사온 司醞 — 맛보고 고르는 고급 주류 큐레이션</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0c0b09; --ink2:#15130f; --line:rgba(217,199,163,.16);
+  --gold:#c9a86a; --gold2:#e9d7ad; --wine:#7e2433; --wine2:#a8394c;
+  --silver:#d8d6d0; --mute:#9a9388; --paper:#f3efe7;
+  --serif:"Noto Serif KR","Nanum Myeongjo","Batang",serif;
+  --sans:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  --latin:"Cormorant Garamond","Times New Roman",serif;
+  --chrome:linear-gradient(105deg,#6b665d 0%,#f7f4ec 14%,#8d877b 27%,#fffdf6 40%,#b9965a 52%,#f5ecd6 63%,#5d574e 76%,#efe9dc 88%,#7a7468 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:var(--sans);font-weight:300;line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--gold);color:var(--ink)}
+
+/* ---------- liquid chrome canvas ---------- */
+#chrome{position:fixed;inset:0;width:100%;height:100%;z-index:-2;display:block;
+  background:radial-gradient(120% 90% at 30% 20%,#3a352c 0%,#15130f 45%,#070605 100%)}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- chrome text ---------- */
+.chrome{background:var(--chrome);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:sheen 9s linear infinite;filter:drop-shadow(0 2px 18px rgba(0,0,0,.45))}
+@keyframes sheen{to{background-position:-220% 0}}
+
+/* ---------- intro ---------- */
+#intro{position:fixed;inset:0;z-index:100;background:var(--ink);display:grid;place-items:center;transition:opacity .9s ease .2s,visibility 0s 1.2s}
+#intro.done{opacity:0;visibility:hidden}
+#intro .mark{font-family:var(--serif);font-size:clamp(40px,7vw,84px);font-weight:600;letter-spacing:.35em;padding-left:.35em;
+  clip-path:inset(0 100% 0 0);animation:wipe 1.3s cubic-bezier(.7,0,.2,1) .15s forwards}
+#intro small{display:block;text-align:center;font-family:var(--latin);letter-spacing:.5em;font-size:12px;color:var(--gold);margin-top:14px;opacity:0;animation:fade .8s ease 1s forwards}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+@keyframes fade{to{opacity:1}}
+
+/* ---------- nav ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:22px clamp(20px,5vw,64px);transition:background .4s,padding .4s,transform .5s,border-color .4s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(12,11,9,.72);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);padding-top:14px;padding-bottom:14px;border-color:var(--line)}
+nav.hide{transform:translateY(-110%)}
+.brand{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.3em;display:flex;align-items:baseline;gap:10px}
+.brand i{font-style:normal;font-size:11px;letter-spacing:.3em;color:var(--gold);font-weight:400}
+nav ul{display:flex;gap:clamp(16px,2.6vw,38px);list-style:none;font-size:13px;letter-spacing:.14em}
+nav li a{position:relative;padding:6px 0;color:#d9d3c6;transition:color .3s}
+nav li a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+nav li a:hover{color:#fff}nav li a:hover::after{transform:scaleX(1);transform-origin:left}
+@media(max-width:760px){nav ul{display:none}}
+
+/* ---------- layout ---------- */
+section{position:relative;padding:clamp(90px,13vh,160px) clamp(20px,6vw,96px)}
+.veil{background:linear-gradient(180deg,rgba(12,11,9,.9),rgba(12,11,9,.94));backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);border-top:1px solid var(--line)}
+.wrap{max-width:1180px;margin:0 auto}
+.eyebrow{font-family:var(--latin);font-size:13px;letter-spacing:.42em;color:var(--gold);text-transform:uppercase;display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(28px,4.4vw,54px);line-height:1.28;letter-spacing:-.01em;margin-bottom:26px;text-wrap:balance}
+.lead{font-size:clamp(15px,1.25vw,17.5px);color:#cfc8ba;max-width:620px}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- hero ---------- */
+#hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(60px,9vh,110px)}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,11,9,.35) 0%,rgba(12,11,9,0) 30%,rgba(12,11,9,.15) 60%,rgba(12,11,9,.88) 100%);z-index:-1}
+.hanja{font-family:var(--serif);font-size:clamp(14px,1.4vw,18px);letter-spacing:1.1em;color:var(--gold2);margin-bottom:8px;padding-left:.2em}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(88px,21vw,300px);line-height:.95;letter-spacing:.12em;margin-left:-.04em;will-change:transform}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:clamp(24px,4vh,48px);flex-wrap:wrap}
+.hero-row p{font-family:var(--serif);font-size:clamp(18px,2.1vw,28px);font-weight:400;line-height:1.55;max-width:560px;text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.hero-row p em{font-style:normal;color:var(--gold2)}
+.btn{display:inline-flex;align-items:center;gap:14px;padding:16px 30px;border:1px solid rgba(233,215,173,.55);border-radius:999px;font-size:13.5px;letter-spacing:.2em;position:relative;overflow:hidden;transition:color .45s,border-color .45s;background:rgba(12,11,9,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.btn::before{content:"";position:absolute;inset:0;background:var(--chrome);background-size:220% 100%;transform:translateY(101%);transition:transform .55s cubic-bezier(.7,0,.2,1);animation:sheen 6s linear infinite;z-index:-1}
+.btn:hover{color:var(--ink);border-color:transparent;font-weight:500}.btn:hover::before{transform:none}
+.btn svg{width:16px;height:16px;transition:transform .4s}.btn:hover svg{transform:translateX(5px)}
+.scroll{position:absolute;right:clamp(20px,5vw,64px);top:50%;writing-mode:vertical-rl;font-family:var(--latin);letter-spacing:.4em;font-size:11px;color:var(--gold2);display:flex;align-items:center;gap:14px}
+.scroll::after{content:"";width:1px;height:70px;background:linear-gradient(var(--gold2),transparent);animation:drip 2.2s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}55%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@media(max-width:760px){.scroll{display:none}}
+
+/* ---------- marquee ---------- */
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:rgba(12,11,9,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:20px 0}
+.marquee div{display:flex;gap:56px;width:max-content;animation:slide 38s linear infinite;font-family:var(--latin);font-size:clamp(18px,2vw,26px);letter-spacing:.24em;white-space:nowrap}
+.marquee span{display:flex;align-items:center;gap:56px}
+.marquee span::after{content:"";width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+.marquee b{font-family:var(--serif);font-weight:400;letter-spacing:.1em}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- story ---------- */
+.story{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(40px,7vw,110px);align-items:center}
+.story .seal{aspect-ratio:1;max-width:440px;width:100%;justify-self:center;position:relative;display:grid;place-items:center}
+.seal .ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#5d574e,#f7f4ec,#8d877b,#fffdf6,#b9965a,#f5ecd6,#5d574e,#efe9dc,#5d574e);animation:spin 14s linear infinite;
+  -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(closest-side,transparent calc(100% - 3px),#000 calc(100% - 2px))}
+.seal .ring.r2{inset:9%;animation-duration:22s;animation-direction:reverse;opacity:.55}
+@keyframes spin{to{transform:rotate(360deg)}}
+.seal .stamp{width:46%;aspect-ratio:1;border-radius:14%;background:linear-gradient(145deg,var(--wine2),var(--wine) 55%,#4f1520);display:grid;place-items:center;
+  box-shadow:0 30px 80px rgba(126,36,51,.45),inset 0 0 0 5px rgba(233,215,173,.9),inset 0 0 0 7px rgba(79,21,32,.9);font-family:var(--serif);font-weight:700;font-size:clamp(40px,6vw,78px);line-height:1.02;color:var(--gold2);text-align:center;animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(-1.5deg)}}
+.seal svg{position:absolute;inset:-2%;animation:spin 40s linear infinite reverse}
+.seal text{font-family:var(--latin);font-size:10.5px;letter-spacing:.42em;fill:var(--gold2)}
+.story dl{margin-top:38px;border-top:1px solid var(--line)}
+.story dl div{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.story dt{font-family:var(--serif);color:var(--gold2);font-weight:600}.story dd{color:#cfc8ba}
+@media(max-width:860px){.story{grid-template-columns:1fr}.story .seal{max-width:300px;order:-1}}
+
+/* ---------- statement band (chrome window) ---------- */
+.band{padding:clamp(120px,22vh,240px) clamp(20px,6vw,96px);text-align:center}
+.band::before{content:"";position:absolute;inset:0;background:radial-gradient(75% 80% at 50% 50%,rgba(12,11,9,.86),rgba(12,11,9,.3));z-index:-1}
+.band q{quotes:none;display:block;background-image:linear-gradient(105deg,#cfc9bb 0%,#fffdf6 18%,#e9d7ad 36%,#fffdf6 52%,#c9a86a 68%,#fffdf6 84%,#cfc9bb 100%);font-family:var(--serif);font-weight:600;font-size:clamp(30px,6vw,84px);line-height:1.3;text-wrap:balance;text-shadow:0 4px 40px rgba(0,0,0,.7)}
+.band small{display:block;margin-top:28px;font-size:14px;letter-spacing:.14em;color:var(--gold2);text-shadow:0 2px 14px #000}
+
+/* ---------- experience cards ---------- */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:60px}
+.card{position:relative;border-radius:20px;padding:34px 28px 30px;min-height:330px;display:flex;flex-direction:column;overflow:hidden;isolation:isolate;
+  background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.09);transition:transform .6s cubic-bezier(.2,.7,.2,1),border-color .5s}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .5s;
+  background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),rgba(247,244,236,.24),rgba(201,168,106,.1) 35%,transparent 65%)}
+.card:hover{transform:translateY(-8px);border-color:rgba(233,215,173,.5)}.card:hover::before{opacity:1}
+.card .no{font-family:var(--latin);font-size:13px;letter-spacing:.3em;color:var(--gold)}
+.card svg{width:54px;height:54px;margin:34px 0 26px;stroke:url(#gChrome);fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-family:var(--serif);font-size:22px;font-weight:600;margin-bottom:10px}
+.card p{font-size:14px;color:#bdb6a8;line-height:1.7}
+.card .tag{margin-top:auto;padding-top:22px;font-size:11.5px;letter-spacing:.18em;color:var(--gold2)}
+@media(max-width:1000px){.grid4{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.grid4{grid-template-columns:1fr}.card{min-height:0}}
+
+/* ---------- selection ---------- */
+.sel{margin-top:54px;border-top:1px solid var(--line)}
+.sel a{display:grid;grid-template-columns:70px 1.1fr 1.6fr auto;gap:24px;align-items:center;padding:34px 8px;border-bottom:1px solid var(--line);position:relative;overflow:hidden;transition:padding .5s cubic-bezier(.2,.7,.2,1)}
+.sel a::before{content:"";position:absolute;inset:0;background:var(--chrome);background-size:220% 100%;animation:sheen 7s linear infinite;transform:scaleY(0);transform-origin:bottom;transition:transform .55s cubic-bezier(.7,0,.2,1);z-index:-1}
+.sel a:hover{padding-left:28px;padding-right:28px;color:var(--ink)}.sel a:hover::before{transform:none}
+.sel .n{font-family:var(--latin);font-size:15px;letter-spacing:.2em;color:var(--gold);transition:color .4s}
+.sel h3{font-family:var(--serif);font-size:clamp(22px,3vw,38px);font-weight:600;line-height:1.2}
+.sel h3 span{display:block;font-family:var(--latin);font-size:13px;letter-spacing:.3em;font-weight:400;color:var(--mute);margin-top:6px;transition:color .4s}
+.sel p{font-size:14.5px;color:#bdb6a8;transition:color .4s}
+.sel .price{font-family:var(--serif);font-size:15px;white-space:nowrap;color:var(--gold2);transition:color .4s}
+.sel a:hover .n,.sel a:hover p,.sel a:hover h3 span,.sel a:hover .price{color:#2a251d}
+@media(max-width:860px){.sel a{grid-template-columns:44px 1fr;row-gap:8px}.sel p,.sel .price{grid-column:2}}
+
+/* ---------- reserve ---------- */
+#reserve{background:linear-gradient(180deg,rgba(79,21,32,.93),rgba(40,10,16,.96));border-top:1px solid rgba(233,215,173,.25)}
+.res{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,100px);align-items:center}
+.bottle{position:relative;justify-self:center;width:min(300px,70vw)}
+.bottle svg{width:100%;display:block;filter:drop-shadow(0 40px 60px rgba(0,0,0,.55));animation:float 8s ease-in-out infinite}
+.bottle .glow{position:absolute;inset:10% -20%;background:radial-gradient(closest-side,rgba(233,215,173,.28),transparent);z-index:-1;animation:pulse 5s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45;transform:scale(1.08)}}
+.count{font-family:var(--latin);font-size:clamp(64px,11vw,150px);line-height:1;letter-spacing:.02em;margin:10px 0 6px;font-variant-numeric:tabular-nums}
+.count sub{font-size:.28em;letter-spacing:.2em;color:var(--gold2);vertical-align:baseline;margin-left:14px;-webkit-text-fill-color:var(--gold2)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(233,215,173,.22);border:1px solid rgba(233,215,173,.22);margin-top:38px;border-radius:14px;overflow:hidden}
+.facts div{background:rgba(40,10,16,.75);padding:22px 20px}
+.facts b{display:block;font-family:var(--serif);font-size:20px;font-weight:600;color:var(--gold2)}
+.facts span{font-size:12.5px;color:#d9c3c7;letter-spacing:.06em}
+@media(max-width:860px){.res{grid-template-columns:1fr}.facts{grid-template-columns:1fr}}
+
+/* ---------- process ---------- */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);margin-top:70px;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:27px;height:1px;background:var(--line)}
+.steps::after{content:"";position:absolute;left:0;top:27px;height:1px;width:var(--p,0%);background:var(--chrome);background-size:220% 100%;animation:sheen 5s linear infinite;transition:width 1.8s cubic-bezier(.2,.7,.2,1) .2s}
+.step{padding-right:22px}
+.step i{display:grid;place-items:center;width:55px;height:55px;border-radius:50%;background:var(--ink2);border:1px solid rgba(233,215,173,.45);font-family:var(--latin);font-style:normal;font-size:19px;color:var(--gold2);position:relative;z-index:1;margin-bottom:26px;transition:background .5s,color .5s,transform .5s}
+.step:hover i{background:var(--gold2);color:var(--ink);transform:scale(1.08)}
+.step h3{font-family:var(--serif);font-size:19px;font-weight:600;margin-bottom:8px}
+.step p{font-size:13.5px;color:#bdb6a8;line-height:1.7}
+@media(max-width:900px){.steps{grid-template-columns:1fr;gap:30px}.steps::before,.steps::after{left:27px;right:auto;top:0;bottom:0;width:1px;height:auto}.steps::after{height:var(--p,0%);width:1px;transition:height 1.8s}.step{display:grid;grid-template-columns:55px 1fr;column-gap:22px}.step i{grid-row:span 2;margin:0}}
+
+/* ---------- membership ---------- */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:60px}
+.tier{border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:38px 32px;background:rgba(255,255,255,.03);position:relative;overflow:hidden;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.tier:hover{transform:translateY(-8px)}
+.tier.vip{border:0;background:linear-gradient(160deg,#211d17,#0f0d0a)}
+.tier.vip::before{content:"";position:absolute;inset:0;padding:1.5px;border-radius:20px;background:conic-gradient(from var(--a,0deg),#5d574e,#f7f4ec,#b9965a,#fffdf6,#5d574e,#efe9dc,#b9965a,#5d574e);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:rot 6s linear infinite}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes rot{to{--a:360deg}}
+.tier h3{font-family:var(--latin);font-size:15px;letter-spacing:.36em;color:var(--gold);font-weight:400}
+.tier .p{font-family:var(--serif);font-size:34px;font-weight:600;margin:16px 0 4px}
+.tier .p small{font-size:14px;font-weight:300;color:var(--mute);margin-left:6px}
+.tier ul{list-style:none;margin-top:24px;border-top:1px solid var(--line)}
+.tier li{padding:13px 0;border-bottom:1px solid var(--line);font-size:14px;color:#cfc8ba;display:flex;gap:12px}
+.tier li::before{content:"";flex:none;width:6px;height:6px;margin-top:10px;background:var(--gold);transform:rotate(45deg)}
+@media(max-width:900px){.tiers{grid-template-columns:1fr}}
+
+/* ---------- visit ---------- */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:end}
+.hours{border-top:1px solid var(--line)}
+.hours div{display:flex;justify-content:space-between;gap:20px;padding:20px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hours span:first-child{font-family:var(--serif);color:var(--gold2)}
+@media(max-width:860px){.visit{grid-template-columns:1fr}}
+
+footer{background:#070605;padding:70px clamp(20px,6vw,96px) 44px;border-top:1px solid var(--line)}
+footer .big{font-family:var(--serif);font-weight:700;font-size:clamp(70px,17vw,240px);line-height:1;letter-spacing:.14em;text-align:center;opacity:.9}
+footer .warn{margin:44px auto 0;max-width:820px;border:1px solid var(--line);border-radius:12px;padding:18px 22px;font-size:13px;color:#bdb6a8;text-align:center}
+footer .warn b{color:var(--gold2);font-weight:500}
+footer .meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:34px;font-size:12px;color:#7d776c;letter-spacing:.06em}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}#intro{display:none}}
+</style>
+</head>
+<body>
+
+<canvas id="chrome" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gChrome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8d877b"/><stop offset=".3" stop-color="#fffdf6"/><stop offset=".55" stop-color="#c9a86a"/><stop offset=".8" stop-color="#f5ecd6"/><stop offset="1" stop-color="#7a7468"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div id="intro" aria-hidden="true"><div><div class="mark chrome">사온</div><small>PREMIUM LIQUOR SELECT</small></div></div>
+
+<nav id="nav">
+  <a class="brand" href="#hero">사온<i>司醞</i></a>
+  <ul>
+    <li><a href="#story">이야기</a></li>
+    <li><a href="#experience">경험</a></li>
+    <li><a href="#selection">셀렉션</a></li>
+    <li><a href="#reserve">리저브</a></li>
+    <li><a href="#membership">멤버십</a></li>
+    <li><a href="#visit">방문</a></li>
+  </ul>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section id="hero">
+  <div class="scroll">SCROLL</div>
+  <div class="wrap" style="width:100%">
+    <div class="hanja reveal">司 醞</div>
+    <h1 class="chrome" id="heroTitle">사온</h1>
+    <div class="hero-row">
+      <p class="reveal" style="--d:.15s">사기 전에 맛보고,<br><em>확신으로 고르는 한 병.</em></p>
+      <a class="btn reveal" style="--d:.3s" href="#experience">사온 둘러보기
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>SINGLE MALT</span><span><b>전통주</b></span><span>NATURAL WINE</span><span><b>시음</b></span><span>TASTING BAR</span><span><b>소믈리에 큐레이션</b></span><span>SAON RESERVE</span><span><b>앱 픽업</b></span>
+  <span>SINGLE MALT</span><span><b>전통주</b></span><span>NATURAL WINE</span><span><b>시음</b></span><span>TASTING BAR</span><span><b>소믈리에 큐레이션</b></span><span>SAON RESERVE</span><span><b>앱 픽업</b></span>
+</div></div>
+
+<!-- ================= STORY ================= -->
+<section id="story" class="veil">
+  <div class="wrap story">
+    <div>
+      <div class="eyebrow reveal">The Name</div>
+      <h2 class="reveal" style="--d:.08s">궁중의 술을 맡던 곳,<br><span class="chrome">사온서</span>에서 온 이름</h2>
+      <p class="lead reveal" style="--d:.16s">고려와 조선의 궁에는 임금께 올릴 술을 빚고 고르던 관청 '사온서(司醞署)'가 있었습니다. 사온은 그 일을 오늘의 방식으로 이어 갑니다. 수많은 술 가운데 좋은 술만 골라, 당신의 취향에 맞는 한 병을 찾아 드립니다.</p>
+      <dl class="reveal" style="--d:.24s">
+        <div><dt>司 · 맡을 사</dt><dd>고르는 일을 책임집니다. 소믈리에가 직접 맛본 술만 진열합니다.</dd></div>
+        <div><dt>醞 · 빚을 온</dt><dd>잘 빚은 술을 존중합니다. 양조장과 산지의 이야기를 함께 전합니다.</dd></div>
+      </dl>
+    </div>
+    <div class="seal reveal" style="--d:.2s">
+      <div class="ring"></div><div class="ring r2"></div>
+      <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-86,0 a86,86 0 1,1 172,0 a86,86 0 1,1 -172,0"/></defs>
+        <text><textPath href="#circ">SAON · PREMIUM LIQUOR SELECT · TASTE BEFORE YOU CHOOSE · SINCE 2026 ·</textPath></text></svg>
+      <div class="stamp">司<br>醞</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BAND ================= -->
+<section class="band">
+  <q class="chrome reveal">덜 마시고, 더 좋은 술을.</q>
+  <small class="reveal" style="--d:.15s">양보다 '실패 없는 한 병'이 중요해진 시대, 사온은 확신을 팝니다</small>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section id="experience" class="veil">
+  <div class="wrap">
+    <div class="eyebrow reveal">The Experience</div>
+    <h2 class="reveal" style="--d:.08s">매장에서 맛보고,<br>앱으로 다시 만납니다</h2>
+    <p class="lead reveal" style="--d:.16s">오프라인과 온라인, 사람과 기계. 네 가지가 맞물려 '맛보고 고르는 경험' 하나를 만듭니다.</p>
+    <div class="grid4">
+      <article class="card reveal">
+        <span class="no">01 — OFFLINE</span>
+        <svg viewBox="0 0 48 48"><path d="M6 20l4-12h28l4 12M6 20v20h36V20M6 20h36M18 40V28h12v12"/></svg>
+        <h3>시음 바</h3><p>30ml씩 맛보고 비교합니다. 금요일 저녁엔 테이스팅 클래스가 열립니다.</p>
+        <span class="tag">시음 30ml · 5,000원부터</span>
+      </article>
+      <article class="card reveal" style="--d:.1s">
+        <span class="no">02 — PEOPLE</span>
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="15" r="8"/><path d="M8 42c0-9 7-15 16-15s16 6 16 15M24 27v8M20 31l4 4 4-4"/></svg>
+        <h3>소믈리에</h3><p>취향을 듣고 직접 골라 드립니다. 별점이 아니라 대화로 추천합니다.</p>
+        <span class="tag">1:1 취향 상담</span>
+      </article>
+      <article class="card reveal" style="--d:.2s">
+        <span class="no">03 — MACHINE</span>
+        <svg viewBox="0 0 48 48"><rect x="8" y="6" width="32" height="24" rx="3"/><path d="M16 6v24M24 6v24M32 6v24M20 30v6M28 30v6M17 42h14l-2-6H19z"/></svg>
+        <h3>시음 디스펜서</h3><p>선불카드를 대면 정량이 나옵니다. 따르는 일은 기계가, 설명은 사람이 맡습니다.</p>
+        <span class="tag">취향 진단 5문항 + 추천</span>
+      </article>
+      <article class="card reveal" style="--d:.3s">
+        <span class="no">04 — ONLINE</span>
+        <svg viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="4"/><path d="M21 9h6M19 22l4 4 7-8M20 36h8"/></svg>
+        <h3>사온 앱</h3><p>시음 기록이 취향 프로필로 쌓입니다. 마음에 든 술은 앱으로 주문해 퇴근길에 받으세요.</p>
+        <span class="tag">앱 재주문 5% 할인</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SELECTION ================= -->
+<section id="selection" class="veil">
+  <div class="wrap">
+    <div class="eyebrow reveal">The Selection</div>
+    <h2 class="reveal" style="--d:.08s">세 갈래의 셀렉션</h2>
+    <div class="sel">
+      <a href="#visit" class="reveal"><span class="n">I</span><h3>싱글몰트 위스키<span>SINGLE MALT</span></h3><p>입문용 12년부터 한정 캐스크까지. 비싼 병일수록 먼저 맛보고 고르세요.</p><span class="price">입문 12만 원대</span></a>
+      <a href="#visit" class="reveal" style="--d:.08s"><span class="n">II</span><h3>와인<span>FINE &amp; NATURAL WINE</span></h3><p>매주 바뀌는 글라스 리스트. 한 잔으로 시작해 한 병으로 이어집니다.</p><span class="price">글라스 1만 원대</span></a>
+      <a href="#reserve" class="reveal" style="--d:.16s"><span class="n">III</span><h3>프리미엄 전통주<span>KOREAN CRAFT</span></h3><p>지역 양조장의 약주·증류주·탁주. 전통주는 집으로 배송해 드립니다.</p><span class="price">구독 월 4.5만 원</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESERVE ================= -->
+<section id="reserve">
+  <div class="wrap res">
+    <div class="bottle reveal">
+      <div class="glow"></div>
+      <svg viewBox="0 0 200 520" aria-label="사온 리저브 병">
+        <defs>
+          <linearGradient id="bGlass" x1="0" x2="1"><stop offset="0" stop-color="#1a1713"/><stop offset=".18" stop-color="#5d574e"/><stop offset=".3" stop-color="#f7f4ec"/><stop offset=".42" stop-color="#3a352c"/><stop offset=".7" stop-color="#15130f"/><stop offset=".86" stop-color="#b9965a"/><stop offset="1" stop-color="#1a1713"/></linearGradient>
+          <linearGradient id="bShine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <clipPath id="bClip"><path d="M82 20h36v96c0 26 44 40 44 92v270a22 22 0 0 1-22 22H60a22 22 0 0 1-22-22V208c0-52 44-66 44-92z"/></clipPath>
+        </defs>
+        <rect x="78" y="6" width="44" height="34" rx="5" fill="#c9a86a"/>
+        <path d="M82 20h36v96c0 26 44 40 44 92v270a22 22 0 0 1-22 22H60a22 22 0 0 1-22-22V208c0-52 44-66 44-92z" fill="url(#bGlass)"/>
+        <g clip-path="url(#bClip)"><rect x="-80" y="0" width="60" height="520" fill="url(#bShine)" transform="skewX(-14)"><animate attributeName="x" values="-80;300" dur="4.5s" repeatCount="indefinite"/></rect></g>
+        <rect x="56" y="270" width="88" height="150" rx="4" fill="#f3efe7"/>
+        <rect x="62" y="276" width="76" height="138" rx="2" fill="none" stroke="#c9a86a" stroke-width="1"/>
+        <text x="100" y="322" text-anchor="middle" font-family="Noto Serif KR,serif" font-weight="700" font-size="34" fill="#15130f" letter-spacing="4">사온</text>
+        <text x="100" y="346" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="11" fill="#7e2433" letter-spacing="5">RESERVE</text>
+        <rect x="86" y="362" width="28" height="28" rx="4" fill="#7e2433"/>
+        <text x="100" y="381" text-anchor="middle" font-family="Noto Serif KR,serif" font-size="13" font-weight="700" fill="#e9d7ad">醞</text>
+        <text x="100" y="406" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="10" fill="#6e665c" letter-spacing="2">No. 001 / 300</text>
+      </svg>
+    </div>
+    <div>
+      <div class="eyebrow reveal">Saon Reserve</div>
+      <h2 class="reveal" style="--d:.08s">사온에서만 살 수 있는 술</h2>
+      <p class="lead reveal" style="--d:.16s;color:#ead9dc">지역 양조장과 함께 빚은 단독 전통주입니다. 딱 300병만 만들고, 병마다 번호를 새깁니다. 다 팔리면 같은 술은 다시 나오지 않습니다.</p>
+      <div class="count chrome reveal" style="--d:.22s"><span id="counter">000</span><sub>/ 300 BOTTLES</sub></div>
+      <div class="facts reveal" style="--d:.3s">
+        <div><b>375ml · 3.9만 원</b><span>혼자서도 부담 없는 하프보틀</span></div>
+        <div><b>넘버링 한정</b><span>No.001부터 No.300까지</span></div>
+        <div><b>매장 한정 오픈</b><span>선물세트는 글라스와 함께 9.9만 원</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section id="process" class="veil">
+  <div class="wrap">
+    <div class="eyebrow reveal">How It Works</div>
+    <h2 class="reveal" style="--d:.08s">처음 방문부터 다시 찾기까지</h2>
+    <div class="steps" id="steps">
+      <div class="step reveal"><i>1</i><h3>취향 진단</h3><p>다섯 문항에 답하면 어울리는 술의 방향이 잡힙니다.</p></div>
+      <div class="step reveal" style="--d:.1s"><i>2</i><h3>시음</h3><p>추천받은 세 잔을 디스펜서에서 30ml씩 맛봅니다.</p></div>
+      <div class="step reveal" style="--d:.2s"><i>3</i><h3>선택</h3><p>소믈리에와 이야기하며 마음에 든 한 병을 고릅니다.</p></div>
+      <div class="step reveal" style="--d:.3s"><i>4</i><h3>기록</h3><p>맛본 술과 산 술이 앱 취향 프로필에 남습니다.</p></div>
+      <div class="step reveal" style="--d:.4s"><i>5</i><h3>재주문 · 픽업</h3><p>앱으로 주문하고 퇴근길에 매장에서 받아 갑니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MEMBERSHIP ================= -->
+<section id="membership" class="veil">
+  <div class="wrap">
+    <div class="eyebrow reveal">Membership</div>
+    <h2 class="reveal" style="--d:.08s">올수록 정확해지는 추천</h2>
+    <div class="tiers">
+      <div class="tier reveal"><h3>GUEST</h3><div class="p">무료<small>앱 가입</small></div>
+        <ul><li>취향 진단과 시음 기록 저장</li><li>앱 주문 후 매장 픽업</li><li>첫 픽업 쿠폰</li></ul></div>
+      <div class="tier vip reveal" style="--d:.1s"><h3>VIP</h3><div class="p chrome">9.9만 원<small style="-webkit-text-fill-color:var(--mute)">연회비</small></div>
+        <ul><li>전 상품 추가 할인</li><li>매달 테이스팅 클래스 초대</li><li>사온 리저브 한정판 우선 구매</li><li>시그니처 테이스팅 글라스 증정</li></ul></div>
+      <div class="tier reveal" style="--d:.2s"><h3>SAON BOX</h3><div class="p">4.5만 원<small>월 구독</small></div>
+        <ul><li>이달의 전통주를 집으로 배송</li><li>위스키·와인은 매장 픽업 쿠폰으로</li><li>양조장 이야기를 담은 테이스팅 노트</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BAND 2 ================= -->
+<section class="band">
+  <q class="chrome reveal">오늘, 세 잔만 맛보러 오세요.</q>
+</section>
+
+<!-- ================= VISIT ================= -->
+<section id="visit" class="veil">
+  <div class="wrap visit">
+    <div>
+      <div class="eyebrow reveal">Visit</div>
+      <h2 class="reveal" style="--d:.08s">사온 플래그십</h2>
+      <p class="lead reveal" style="--d:.16s">서울 성수 · 한남. 30평 남짓한 공간에 시음 바와 셀렉션 월, 픽업 카운터를 담았습니다. 주류는 매장에서 신분 확인 후 받아 가실 수 있습니다.</p>
+      <p class="reveal" style="--d:.24s;margin-top:34px"><a class="btn" href="#hero">시음 예약하기
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></p>
+    </div>
+    <div class="hours reveal" style="--d:.2s">
+      <div><span>평일</span><span>15:00 – 22:00</span></div>
+      <div><span>주말</span><span>13:00 – 22:00</span></div>
+      <div><span>테이스팅 클래스</span><span>매주 금요일 19:30 · 선착순 12명</span></div>
+      <div><span>픽업</span><span>앱 주문 후 영업시간 내 수령</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="big chrome">사온</div>
+  <p class="warn"><b>19세 미만 청소년에게는 판매하지 않습니다.</b> 지나친 음주는 건강에 해롭습니다.</p>
+  <div class="meta"><span>© 2026 SAON 司醞 · PREMIUM LIQUOR SELECT</span><span>경영학개론 과제용 가상 브랜드입니다 · 손태영</span></div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- intro ---------- */
+  const intro = document.getElementById('intro');
+  const endIntro = () => intro.classList.add('done');
+  addEventListener('load', () => setTimeout(endIntro, reduce ? 0 : 1900));
+  setTimeout(endIntro, 3500);
+
+  /* ---------- liquid chrome (WebGL) ---------- */
+  const cv = document.getElementById('chrome');
+  const gl = cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+  let mx = .5, my = .5, tx = .5, ty = .5, sc = 0;
+  if (gl) {
+    const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    const fs = `
+precision highp float;
+uniform vec2 r; uniform float t; uniform vec2 m; uniform float s;
+void main(){
+  vec2 uv = (gl_FragCoord.xy*2.-r)/min(r.x,r.y);
+  vec2 p = uv*1.15 + vec2(0., s*.9);
+  p += (m-.5)*.55;
+  for(float i=1.;i<7.;i++){
+    p.x += .62/i*sin(i*1.9*p.y + t*.33 + i*.7 + m.x*1.6);
+    p.y += .58/i*cos(i*1.7*p.x + t*.27 + i*1.9 + m.y*1.6);
+  }
+  float v = sin(p.x*1.3+p.y*1.1)*.5+.5;
+  float band = abs(sin(v*9.4248 + p.x*.6));
+  float spec = pow(band, 3.2);
+  float soft = smoothstep(.0,1.,v);
+  vec3 dark = vec3(.035,.031,.026);
+  vec3 steel = vec3(.36,.34,.31);
+  vec3 silver = vec3(.97,.95,.90);
+  vec3 gold = vec3(.80,.63,.36);
+  vec3 wine = vec3(.42,.10,.16);
+  vec3 c = mix(dark, steel, soft*.75);
+  c = mix(c, silver, spec*.92);
+  c += gold * pow(abs(sin(v*6.2831+1.3+t*.05)),8.)*.5;
+  c = mix(c, wine, pow(abs(cos(v*4.7+p.y*.5)),14.)*.28);
+  float vig = smoothstep(1.9,.25,length(uv*vec2(.8,1.)));
+  c *= mix(.32,1.,vig);
+  c = pow(c, vec3(1.08));
+  gl_FragColor = vec4(c,1.);
+}`;
+    const mk = (type, src) => { const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh); return sh; };
+    const pr = gl.createProgram();
+    gl.attachShader(pr, mk(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, mk(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+    if (gl.getProgramParameter(pr, gl.LINK_STATUS)) {
+      gl.useProgram(pr);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const uR = gl.getUniformLocation(pr, 'r'), uT = gl.getUniformLocation(pr, 't'), uM = gl.getUniformLocation(pr, 'm'), uS = gl.getUniformLocation(pr, 's');
+      const size = () => {
+        const d = Math.min(devicePixelRatio || 1, innerWidth < 800 ? 1 : 1.25);
+        cv.width = Math.floor(innerWidth * d); cv.height = Math.floor(innerHeight * d);
+        gl.viewport(0, 0, cv.width, cv.height);
+      };
+      size(); addEventListener('resize', size);
+      let visible = true; document.addEventListener('visibilitychange', () => visible = !document.hidden);
+      const t0 = performance.now();
+      const draw = now => {
+        if (visible) {
+          mx += (tx - mx) * .04; my += (ty - my) * .04;
+          const target = scrollY / Math.max(1, innerHeight); sc += (target - sc) * .06;
+          gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, (now - t0) / 1000);
+          gl.uniform2f(uM, mx, 1 - my); gl.uniform1f(uS, sc * .35);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        }
+        if (!reduce) requestAnimationFrame(draw);
+      };
+      requestAnimationFrame(draw);
+    }
+  }
+  addEventListener('pointermove', e => { tx = e.clientX / innerWidth; ty = e.clientY / innerHeight; }, { passive: true });
+
+  /* ---------- nav + hero parallax ---------- */
+  const nav = document.getElementById('nav'), title = document.getElementById('heroTitle');
+  let last = 0;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    nav.classList.toggle('solid', y > 60);
+    nav.classList.toggle('hide', y > last && y > innerHeight * .8);
+    last = y;
+    if (!reduce && y < innerHeight) title.style.transform = `translateY(${y * .18}px)`;
+  }, { passive: true });
+
+  /* ---------- reveal ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .14, rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ---------- card sheen follows pointer ---------- */
+  document.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove', e => {
+    const b = c.getBoundingClientRect();
+    c.style.setProperty('--mx', (e.clientX - b.left) + 'px'); c.style.setProperty('--my', (e.clientY - b.top) + 'px');
+  }));
+
+  /* ---------- reserve counter ---------- */
+  const counter = document.getElementById('counter');
+  new IntersectionObserver((es, o) => es.forEach(e => {
+    if (!e.isIntersecting) return; o.disconnect();
+    if (reduce) { counter.textContent = '300'; return; }
+    const t0 = performance.now(), dur = 2200;
+    const tick = n => { const k = Math.min(1, (n - t0) / dur), v = Math.round(300 * (1 - Math.pow(1 - k, 3)));
+      counter.textContent = String(v).padStart(3, '0'); if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }), { threshold: .6 }).observe(counter);
+
+  /* ---------- process line ---------- */
+  const steps = document.getElementById('steps');
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { steps.style.setProperty('--p', '100%'); o.disconnect(); } }), { threshold: .35 }).observe(steps);
+})();
+</script>
+</body>
+</html>
